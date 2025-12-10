@@ -1,0 +1,77 @@
+[
+  {
+    "name": "scenario_1_happy_path_digit_7",
+    "description": "Basic prediction: digit 7, should work correctly in v2",
+    "image_path": "data/test_digit_7.png",
+    "expected_digit": 7,
+    "expected_confidence_min": 0.5,
+    "expected_preprocessing_range_max": 1.0,
+    "test_type": "healthy_path"
+  },
+  {
+    "name": "scenario_2_happy_path_digit_3",
+    "description": "Basic prediction: digit 3, should work correctly in v2",
+    "image_path": "data/test_digit_3.png",
+    "expected_digit": 3,
+    "expected_confidence_min": 0.5,
+    "expected_preprocessing_range_max": 1.0,
+    "test_type": "healthy_path"
+  },
+  {
+    "name": "scenario_3_preprocessing_range",
+    "description": "Unit test: verify normalized preprocessing range [0, 1]",
+    "image_path": "data/test_digit_7.png",
+    "validation": "preprocessing_range",
+    "expected_min": 0.0,
+    "expected_max": 1.0,
+    "test_type": "preprocessing"
+  },
+  {
+    "name": "scenario_4_idempotency_same_request_id",
+    "description": "Integration: send same request_id twice, verify cache behavior",
+    "image_path": "data/test_digit_7.png",
+    "request_id_reuse": true,
+    "expected_cache_hit_on_second": true,
+    "test_type": "idempotency"
+  },
+  {
+    "name": "scenario_5_retry_on_transient_failure",
+    "description": "Integration: transient failure (e.g., timeout) followed by retry and success",
+    "image_path": "data/test_digit_7.png",
+    "failure_mode": "transient_timeout",
+    "expected_final_status": "success",
+    "expected_retries": 1,
+    "test_type": "retry_backoff"
+  },
+  {
+    "name": "scenario_6_timeout_enforcement",
+    "description": "Integration: verify timeout is enforced (hard deadline)",
+    "image_path": "data/test_digit_7.png",
+    "timeout_ms": 1.0,
+    "expected_error": "INFERENCE_TIMEOUT",
+    "test_type": "timeout"
+  },
+  {
+    "name": "scenario_7_circuit_breaker_open",
+    "description": "Integration: circuit breaker opens after N consecutive failures",
+    "failure_count": 5,
+    "expected_state": "OPEN",
+    "expected_response_code": 503,
+    "test_type": "circuit_breaker"
+  },
+  {
+    "name": "scenario_8_audit_log_complete",
+    "description": "Integration: audit trail contains all required fields",
+    "image_path": "data/test_digit_7.png",
+    "validation": "audit_log_fields",
+    "required_fields": [
+      "request_id",
+      "timestamp",
+      "prediction",
+      "confidence",
+      "preprocessing_range",
+      "inference_time_ms"
+    ],
+    "test_type": "audit_logging"
+  }
+]

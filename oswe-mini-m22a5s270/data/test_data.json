@@ -1,0 +1,7 @@
+[
+  {"id":"case-1","patient":"Alice","time":"2025-12-11T09:00:00Z","type":"immediate"},
+  {"id":"case-2","patient":"Bob","time":"2025-12-11T10:00:00Z","type":"delayed"},
+  {"id":"case-3","patient":"Carol","time":"2025-12-11T11:00:00Z","type":"pending"},
+  {"id":"case-4","patient":"Dave","time":"2025-12-11T12:00:00Z","type":"error"},
+  {"id":"case-5","patient":"Eve","time":"2025-12-11T13:00:00Z","type":"idempotency"}
+]

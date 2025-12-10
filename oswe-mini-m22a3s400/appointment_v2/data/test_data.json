@@ -1,0 +1,37 @@
+[
+  {
+    "case": "basic_success",
+    "customer": "alice",
+    "timeslot": "2025-12-10T09:00:00Z",
+    "amount": 100,
+    "idempotency_key": "key-alice-1"
+  },
+  {
+    "case": "idempotent_duplicate",
+    "customer": "bob",
+    "timeslot": "2025-12-10T10:00:00Z",
+    "amount": 50,
+    "idempotency_key": "key-bob-1"
+  },
+  {
+    "case": "transient_payment_failure",
+    "customer": "carol",
+    "timeslot": "2025-12-10T11:00:00Z",
+    "amount": 75,
+    "idempotency_key": "key-carol-1"
+  },
+  {
+    "case": "calendar_unavailable",
+    "customer": "dan",
+    "timeslot": "2025-12-10T12:00:00Z",
+    "amount": 30,
+    "idempotency_key": "key-dan-1"
+  },
+  {
+    "case": "circuit_trigger",
+    "customer": "eve",
+    "timeslot": "2025-12-10T13:00:00Z",
+    "amount": 120,
+    "idempotency_key": "key-eve-1"
+  }
+]

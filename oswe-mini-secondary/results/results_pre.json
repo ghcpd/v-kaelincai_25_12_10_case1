@@ -1,0 +1,9 @@
+{
+  "project": "issue_project (legacy)",
+  "tests": {
+    "total": 7,
+    "passed": 4,
+    "failed": 3
+  },
+  "notes": "Captured from legacy repo (KNOWN_ISSUE / DELIVERY_SUMMARY)"
+}

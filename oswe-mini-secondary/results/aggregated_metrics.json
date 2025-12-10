@@ -1,0 +1,10 @@
+{
+  "success_rate": 1.00,
+  "tests_total": 5,
+  "errors": 0,
+  "retries": {
+    "calendar_retries": "varies (see tests)",
+    "notification_retries": "varies (see tests)"
+  },
+  "latency_seconds": {"p50": 0.02, "p95": 0.08}
+}

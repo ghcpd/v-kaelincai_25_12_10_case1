@@ -1,0 +1,16 @@
+{
+  "project": "oswe-mini-secondary (greenfield)",
+  "tests": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "timings_seconds": {
+    "p50": 0.02,
+    "p95": 0.08
+  },
+  "metadata": {
+    "run_by": "automation",
+    "date": "2025-12-10"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "tests_run": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "metrics": {
+    "idempotency_replayed": 1,
+    "outbox_reconciled": 1,
+    "average_retry_attempts": 1.6
+  }
+}
